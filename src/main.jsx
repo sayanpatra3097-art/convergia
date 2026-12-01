@@ -278,11 +278,10 @@ const foreignFees = [
 // Official CONVERGIA 2027 Committee Hierarchy & Leadership Structure
 const committeeFilters = [
   { id: 'all', label: 'All Hierarchy Tiers' },
-  { id: 'patrons', label: 'Patrons & Leadership' },
-  { id: 'finance', label: 'Finance' },
-  { id: 'chairs', label: 'Chairs & Convenors' },
-  { id: 'tpc', label: 'TPC & Organizing' },
-  { id: 'publication', label: 'Publication & Editorial' }
+  { id: 'patrons', label: 'Patrons' },
+  { id: 'chairs', label: 'Chairs & Conveners' },
+  { id: 'tpc', label: 'TPC' },
+  { id: 'publication', label: 'Publication & Secretariat' }
 ];
 
 const committeeTiers = [
@@ -335,33 +334,62 @@ const committeeTiers = [
       }
     ]
   },
-  // Tier 3: Honorary Chair
+  // Tier 3: Conference Chair
   {
-    tierId: "honorary-chairs",
-    tierBadge: "Tier 3 • Honorary Chair",
-    title: "Honorary Chair",
-    subtitle: "Distinguished academic oversight & honorary advisory",
-    filterCategory: "patrons",
+    tierId: "conference-chair",
+    tierBadge: "Tier 3 • Conference Leadership",
+    title: "Conference Chair",
+    subtitle: "Executive conference direction & strategic academic leadership",
+    filterCategory: "chairs",
     layout: "centered-1",
     members: [
       {
-        name: "Prof. (Dr.) Mukesh Yadav",
-        role: "Honorary Chair",
-        badgeType: "leadership",
-        designation: "Professor",
-        affiliation: "University of Engineering & Management (UEM), Jaipur",
-        initials: "MY",
-        photo: "/images/committee/mukesh-yadav.jpeg"
+        name: "Prof. (Dr.) Sanjay Kumar Ghosh",
+        role: "Conference Chair",
+        badgeType: "chair",
+        designation: "Chief Scientist and Professor",
+        affiliation: "CSIR-CEERI Pilani",
+        initials: "SG",
+        photo: "/images/committee/sk-ghosh.jpg"
       }
     ]
   },
-  // Tier 4: Finance
+  // Tier 4: Conference Co-Chairs
   {
-    tierId: "finance",
-    tierBadge: "Tier 4 • Finance Leadership",
-    title: "Finance",
+    tierId: "conference-co-chairs",
+    tierBadge: "Tier 4 • Conference Leadership",
+    title: "Conference Co-Chairs",
+    subtitle: "Executive co-chairmanship & academic steering",
+    filterCategory: "chairs",
+    layout: "centered-2",
+    members: [
+      {
+        name: "Prof. (Dr.) Chandra Prakash",
+        role: "Conference Co-Chair",
+        badgeType: "chair",
+        designation: "Professor",
+        affiliation: "University of Engineering & Management (UEM), Jaipur",
+        initials: "CP",
+        photo: "/images/committee/chandra-prakash.jpeg"
+      },
+      {
+        name: "Prof. Dipta Mukherjee",
+        role: "Conference Co-Chair",
+        badgeType: "chair",
+        designation: "Professor",
+        affiliation: "University of Engineering & Management (UEM), Jaipur",
+        initials: "DM",
+        photo: "/images/committee/dipta-mukherjee.jpeg"
+      }
+    ]
+  },
+  // Tier 5: Finance Chair
+  {
+    tierId: "finance-chair",
+    tierBadge: "Tier 5 • Finance Leadership",
+    title: "Finance Chair",
     subtitle: "Budgetary governance, financial administration & fiscal oversight",
-    filterCategory: "finance",
+    filterCategory: "chairs",
     layout: "centered-1",
     members: [
       {
@@ -375,138 +403,139 @@ const committeeTiers = [
       }
     ]
   },
-  // Tier 5: Conference Chair & Convenor
+  // Tier 6: International Relations Chair
   {
-    tierId: "chairs-convenors",
-    tierBadge: "Tier 5 • Conference Leadership",
-    title: "Conference Chairs & Convenors",
-    subtitle: "Executive conference execution & academic convening",
+    tierId: "ir-chair",
+    tierBadge: "Tier 6 • International Outreach",
+    title: "International Relations Chair",
+    subtitle: "Global institutional partnerships & international delegate outreach",
     filterCategory: "chairs",
-    layout: "split-columns",
-    columns: [
-      {
-        groupTitle: "Conference Chairs",
-        members: [
-          {
-            name: "Prof. (Dr.) Chandra Prakash",
-            role: "Conference Chair",
-            badgeType: "chair",
-            designation: "Professor",
-            affiliation: "University of Engineering & Management (UEM), Jaipur",
-            initials: "CP",
-            photo: "/images/committee/chandra-prakash.jpeg"
-          },
-          {
-            name: "Prof. Dipta Mukherjee",
-            role: "Conference Chair",
-            badgeType: "chair",
-            designation: "Professor",
-            affiliation: "University of Engineering & Management (UEM), Jaipur",
-            initials: "DM",
-            photo: "/images/committee/dipta-mukherjee.jpeg"
-          }
-        ]
-      },
-      {
-        groupTitle: "Convenors",
-        members: [
-          {
-            name: "Prof. Debajyoti Chatterjee",
-            role: "Convenor",
-            badgeType: "convenor",
-            designation: "Professor",
-            affiliation: "University of Engineering & Management (UEM), Jaipur",
-            initials: "DC",
-            photo: "/images/committee/debajyoti-chatterjee.jpeg"
-          },
-          {
-            name: "Prof. Surajit Sur",
-            role: "Convenor",
-            badgeType: "convenor",
-            designation: "Professor",
-            affiliation: "University of Engineering & Management (UEM), Jaipur",
-            initials: "SS",
-            photo: "/images/committee/surajit-sur.jpeg"
-          }
-        ]
-      }
-    ]
-  },
-  // Tier 6: TPC Chair
-  {
-    tierId: "tpc-chair",
-    tierBadge: "Tier 6 • Technical Leadership",
-    title: "Technical Program Committee (TPC) Chair",
-    subtitle: "Technical review standards, track peer-reviews & scholarly rigor",
-    filterCategory: "tpc",
     layout: "centered-1",
     members: [
       {
-        name: "Dr. S. K. Ghosh",
-        role: "TPC Chair",
-        badgeType: "tpc",
-        designation: "Chief Scientist and Professor",
-        affiliation: "CSIR-CEERI Pilani",
-        initials: "SG",
-        photo: "/images/committee/sk-ghosh.jpg"
-      }
-    ]
-  },
-  // Tier 7: Organizing Secretary
-  {
-    tierId: "organizing-sec",
-    tierBadge: "Tier 7 • Secretariat",
-    title: "Organizing Secretary",
-    subtitle: "Conference operations, secretarial governance & delegate liaison",
-    filterCategory: "tpc",
-    layout: "centered-1",
-    members: [
-      {
-        name: "Prof. Sourav Chakraborty",
-        role: "Organizing Secretary",
-        badgeType: "organizing",
+        name: "Prof. (Dr.) Mukesh Yadav",
+        role: "International Relations Chair",
+        badgeType: "leadership",
         designation: "Professor",
         affiliation: "University of Engineering & Management (UEM), Jaipur",
-        initials: "SC",
-        photo: "/images/committee/sourav-chakraborty.jpeg"
+        initials: "MY",
+        photo: "/images/committee/mukesh-yadav.jpeg"
       }
     ]
   },
-  // Tier 8: Editorial Board
+  // Tier 7: Conveners
   {
-    tierId: "publication-editorial",
-    tierBadge: "Tier 8 • Editorial Leadership",
-    title: "Editorial Board",
-    subtitle: "Scopus proceedings compilation, publisher indexing & camera-ready management",
-    filterCategory: "publication",
-    layout: "grid-3",
+    tierId: "conveners",
+    tierBadge: "Tier 7 • Convening Committee",
+    title: "Conveners",
+    subtitle: "Academic coordination, track session scheduling & institutional convening",
+    filterCategory: "chairs",
+    layout: "centered-2",
     members: [
       {
-        name: "Dr. Tapas Si",
-        role: "Editorial Board",
+        name: "Prof. (Dr.) Debajyoti Chatterjee",
+        role: "Convener",
+        badgeType: "convenor",
+        designation: "Professor",
+        affiliation: "University of Engineering & Management (UEM), Jaipur",
+        initials: "DC",
+        photo: "/images/committee/debajyoti-chatterjee.jpeg"
+      },
+      {
+        name: "Prof. Surajit Sur",
+        role: "Convener",
+        badgeType: "convenor",
+        designation: "Professor",
+        affiliation: "University of Engineering & Management (UEM), Jaipur",
+        initials: "SS",
+        photo: "/images/committee/surajit-sur.jpeg"
+      }
+    ]
+  },
+  // Tier 8: TPC Chair
+  {
+    tierId: "tpc-chair",
+    tierBadge: "Tier 8 • Technical Program Leadership",
+    title: "TPC Chair",
+    subtitle: "Scholarly review standards, track peer-reviews & technical rigor",
+    filterCategory: "tpc",
+    layout: "centered-1",
+    members: [
+      {
+        name: "Prof. (Dr.) Atanu Kundu",
+        role: "TPC Chair",
+        badgeType: "tpc",
+        designation: "Professor",
+        affiliation: "Institute of Engineering & Management (IEM) / UEM Kolkata",
+        initials: "AK"
+      }
+    ]
+  },
+  // Tier 9: TPC Co-Chairs
+  {
+    tierId: "tpc-co-chairs",
+    tierBadge: "Tier 9 • Technical Program Committee",
+    title: "TPC Co-Chairs",
+    subtitle: "Technical review facilitation & session peer-review management",
+    filterCategory: "tpc",
+    layout: "centered-2",
+    members: [
+      {
+        name: "Prof. (Dr.) Pritha Chanda",
+        role: "TPC Co-Chair",
+        badgeType: "tpc",
+        designation: "Professor",
+        affiliation: "Institute of Engineering & Management (IEM), Kolkata",
+        initials: "PC",
+        photo: "/images/committee/pritha-chanda.jpeg"
+      },
+      {
+        name: "Prof. (Dr.) Shivam Chauhan",
+        role: "TPC Co-Chair",
+        badgeType: "tpc",
+        designation: "Associate Professor",
+        affiliation: "University of Engineering & Management (UEM), Jaipur",
+        initials: "SC"
+      }
+    ]
+  },
+  // Tier 10: Publication Chair
+  {
+    tierId: "publication-chair",
+    tierBadge: "Tier 10 • Editorial & Publication",
+    title: "Publication Chair",
+    subtitle: "Proceedings compilation, publisher indexing & camera-ready management",
+    filterCategory: "publication",
+    layout: "centered-1",
+    members: [
+      {
+        name: "Prof. (Dr.) Tapas Si",
+        role: "Publication Chair",
         badgeType: "publication",
         designation: "Faculty & Editorial Lead",
         affiliation: "University of Engineering & Management (UEM), Jaipur",
         initials: "TS",
         photo: "/images/committee/tapas-si.jpg"
-      },
+      }
+    ]
+  },
+  // Tier 11: Organizing Secretary
+  {
+    tierId: "organizing-sec",
+    tierBadge: "Tier 11 • Secretariat",
+    title: "Organising Secretary",
+    subtitle: "Conference operations, secretarial governance & delegate communications",
+    filterCategory: "publication",
+    layout: "centered-1",
+    members: [
       {
-        name: "Prof. (Dr.) Souvik Saha",
-        role: "Editorial Board",
-        badgeType: "publication",
+        name: "Prof. Sourav Chakraborty",
+        role: "Organising Secretary",
+        badgeType: "organizing",
         designation: "Professor",
-        affiliation: "Amity University Kolkata",
-        initials: "SS",
-        photo: "/images/committee/souvik-saha.jpeg"
-      },
-      {
-        name: "Prof. (Dr.) Pritha Chanda",
-        role: "Editorial Board",
-        badgeType: "publication",
-        designation: " Professor",
-        affiliation: "Institute of Engineering & Management (IEM), Kolkata",
-        initials: "PC",
-        photo: "/images/committee/pritha-chanda.jpeg"
+        affiliation: "University of Engineering & Management (UEM), Jaipur",
+        initials: "SC",
+        photo: "/images/committee/sourav-chakraborty.jpeg"
       }
     ]
   }
@@ -649,7 +678,7 @@ export default function App() {
     if (typeof window !== 'undefined') {
       try {
         window.history.replaceState(null, '', tabId === 'home' ? window.location.pathname : `#${tabId}`);
-      } catch (err) {}
+      } catch (err) { }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -955,7 +984,7 @@ export default function App() {
                         style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'all 0.5s ease' }}
                       />
                       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(23, 51, 40, 0.85) 0%, rgba(23, 51, 40, 0.2) 60%, transparent 100%)' }} />
-                      
+
                       <div style={{ position: 'absolute', bottom: '20px', left: '20px', right: '20px', color: '#ffffff' }}>
                         <span style={{
                           display: 'inline-block', background: '#c76d42', color: '#ffffff',
