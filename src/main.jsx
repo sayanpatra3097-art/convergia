@@ -7,7 +7,7 @@ import {
   Award, Users, Layers, Globe2, Mail, Phone, Menu, X,
   BookOpen, ShieldCheck, Cpu, Wifi, Atom, Send, ArrowUpRight,
   Building2, Check, AlertCircle, Compass, Zap, Activity, Microscope, BarChart3,
-  MonitorCheck, Home, ChevronDown
+  MonitorCheck, ChevronDown
 } from 'lucide-react';
 import './styles.css';
 
@@ -368,7 +368,7 @@ const committeeTiers = [
         role: "Conference Co-Chair",
         badgeType: "chair",
         designation: "Professor",
-        affiliation: "University of Engineering & Management (UEM), Jaipur",
+        affiliation: "National Institute of Technology, Kurukshetra",
         initials: "CP",
         photo: "/images/committee/chandra-prakash.jpeg"
       },
@@ -467,7 +467,8 @@ const committeeTiers = [
         badgeType: "tpc",
         designation: "Professor",
         affiliation: "Institute of Engineering & Management (IEM) / UEM Kolkata",
-        initials: "AK"
+        initials: "AK",
+        photo: "/images/committee/atanu-kundu.jpeg"
       }
     ]
   },
@@ -495,7 +496,8 @@ const committeeTiers = [
         badgeType: "tpc",
         designation: "Associate Professor",
         affiliation: "University of Engineering & Management (UEM), Jaipur",
-        initials: "SC"
+        initials: "SC",
+        photo: "/images/committee/shivam-chauhan.jpeg"
       }
     ]
   },
@@ -868,27 +870,6 @@ export default function App() {
 
       {/* MAIN CONTENT AREA */}
       <main>
-        {activeTab !== 'home' && (
-          <div className="active-tab-banner">
-            <div className="container active-tab-banner-inner">
-              <div className="active-tab-breadcrumbs">
-                <button type="button" className="breadcrumb-home-link" onClick={() => handleTabChange('home')}>
-                  <Home size={13} aria-hidden="true" />
-                  <span>Home</span>
-                </button>
-                <span className="breadcrumb-separator" aria-hidden="true">/</span>
-                <span className="breadcrumb-current">
-                  {navLinks.find(u => u.id === activeTab)?.label}
-                </span>
-              </div>
-              <button type="button" className="view-all-sections-btn" onClick={() => handleTabChange('home')}>
-                <Home size={14} aria-hidden="true" />
-                <span>Return to Home Page</span>
-              </button>
-            </div>
-          </div>
-        )}
-
         <AnimatePresence mode="wait">
           {activeTab === 'home' && (
             <motion.div
@@ -907,11 +888,6 @@ export default function App() {
                 <div className="container hero-layout">
                   <div className="hero-main">
                     <div className="hero-title-wrap" style={{ display: 'flex', alignItems: 'center', gap: '22px', flexWrap: 'wrap' }}>
-                      <img
-                        src="/images/convergia-logo.png"
-                        alt="CONVERGIA 2027 Logo"
-                        style={{ height: '78px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 4px 14px rgba(36,75,60,0.12))' }}
-                      />
                       <h1 className="hero-title" style={{ margin: 0 }}>
                         <span className="hero-title-brand">CONVERGIA</span>
                         <span className="hero-title-year">
@@ -1519,21 +1495,12 @@ export default function App() {
 
                   {/* Hierarchical Tree Container */}
                   <div className="committee-tree-container">
-                    {filteredCommitteeTiers.map((tier, tIdx) => (
-                      <React.Fragment key={tier.tierId}>
-                        {tIdx > 0 && (
-                          <div className="committee-tree-connector" aria-hidden="true">
-                            <div className="committee-tree-connector-line" />
-                            <div className="committee-tree-connector-node" />
-                          </div>
-                        )}
-
-                        <section className="committee-tier-block">
-                          <div className="committee-tier-header">
-                            <span className="committee-tier-badge">{tier.tierBadge}</span>
-                            <h3 className="committee-tier-title">{tier.title}</h3>
-                            {tier.subtitle && <p className="committee-tier-subtitle">{tier.subtitle}</p>}
-                          </div>
+                    {filteredCommitteeTiers.map((tier) => (
+                      <section key={tier.tierId} className="committee-tier-block">
+                        <div className="committee-tier-header">
+                          <h3 className="committee-tier-title">{tier.title}</h3>
+                          {tier.subtitle && <p className="committee-tier-subtitle">{tier.subtitle}</p>}
+                        </div>
 
                           {/* Layout: Centered 1 Card */}
                           {tier.layout === 'centered-1' && (
@@ -1586,7 +1553,6 @@ export default function App() {
                             </div>
                           )}
                         </section>
-                      </React.Fragment>
                     ))}
                   </div>
                 </div>
@@ -1630,17 +1596,41 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Google Map Embed of UEM Jaipur */}
-                  <div className="venue-map-iframe-container" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid #d8d4c9', marginBottom: '32px', height: '380px' }}>
-                    <iframe
-                      title="Google Map - UEM Jaipur"
-                      src="https://maps.google.com/maps?q=University+of+Engineering+and+Management+Jaipur&t=&z=14&ie=UTF8&iwloc=&output=embed"
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen=""
-                      loading="lazy"
-                    />
+                  {/* UEM Jaipur Campus Photo & Interactive Map */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px', marginBottom: '32px' }}>
+                    {/* UEM Jaipur Campus Showcase */}
+                    <div style={{ position: 'relative', borderRadius: '10px', overflow: 'hidden', border: '1px solid #d8d4c9', height: '380px', background: '#ffffff', boxShadow: '0 4px 16px rgba(23, 51, 40, 0.06)' }}>
+                      <img
+                        src="/images/uem-campus.png"
+                        alt="University of Engineering & Management (UEM), Jaipur Campus"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
+                      />
+                      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(23, 51, 40, 0.88) 0%, rgba(23, 51, 40, 0.18) 55%, transparent 100%)', pointerEvents: 'none' }} />
+                      <div style={{ position: 'absolute', bottom: '20px', left: '22px', right: '22px', color: '#ffffff' }}>
+                        <span style={{ display: 'inline-block', background: '#c76d42', color: '#ffffff', padding: '3px 10px', borderRadius: '4px', fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '8px' }}>
+                          HOST INSTITUTION CAMPUS
+                        </span>
+                        <h4 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: '#f4f1e9', fontFamily: 'Playfair Display' }}>
+                          University of Engineering &amp; Management (UEM), Jaipur
+                        </h4>
+                        <p style={{ margin: '4px 0 0', fontSize: '12.5px', color: '#d8d4c9' }}>
+                          Gurukul Campus, Sikar Road (NH-52), Jaipur, Rajasthan
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Google Map Embed of UEM Jaipur */}
+                    <div className="venue-map-iframe-container" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid #d8d4c9', height: '380px', boxShadow: '0 4px 16px rgba(23, 51, 40, 0.06)' }}>
+                      <iframe
+                        title="Google Map - UEM Jaipur"
+                        src="https://maps.google.com/maps?q=University+of+Engineering+and+Management+Jaipur&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        width="100%"
+                        height="100%"
+                        style={{ border: 0 }}
+                        allowFullScreen=""
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
 
                   {/* Venue Details Cards */}
