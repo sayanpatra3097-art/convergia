@@ -17,7 +17,7 @@ const conf = {
   fullTitle: "International Conference on Next-generation VLSI, Energy, Rehabilitation, Green Computing, Intelligence & Analytics",
   theme: "Converging Intelligence and Emerging Technologies for a Sustainable Digital Future",
   host: "University of Engineering and Management (UEM), Jaipur",
-  dates: "2027 (Dates to be announced soon)",
+  dates: "9 & 10 April 2027 (Tentative)",
   format: "Offline & Online (Hybrid) Participation",
   venueShort: "UEM Jaipur Campus, Rajasthan",
   venueName: "University of Engineering & Management (UEM), Jaipur",
@@ -31,7 +31,7 @@ const navLinks = [
   { id: 'about', label: 'About', href: '#about' },
   { id: 'tracks', label: 'Tracks', href: '#tracks' },
   { id: 'publication', label: 'Publication', href: '#publication' },
-  { id: 'dates', label: 'Dates', href: '#dates' },
+  { id: 'dates', label: 'Important Dates', href: '#dates' },
   { id: 'registration', label: 'Registration', href: '#registration' },
   { id: 'committee', label: 'Committee', href: '#committee' },
   { id: 'venue', label: 'Venue', href: '#venue' },
@@ -229,36 +229,42 @@ const tracks = [
 
 const importantDates = [
   {
-    title: "Paper Submission Portal Opens",
-    date: "Announced Soon",
-    detail: "Full paper submission portal goes live for all six technical tracks.",
+    title: "Paper Submission Starts",
+    date: "15 January 2027",
+    detail: "Full paper submission portal opens for all six technical tracks.",
     highlight: true
   },
   {
-    title: "Full Manuscript Submission Deadline",
-    date: "Announced Soon",
-    detail: "Deadline for research manuscripts across all conference tracks."
+    title: "Paper Submission Ends",
+    date: "21 February 2027",
+    detail: "Initial deadline for manuscript submissions across all conference tracks."
   },
   {
-    title: "Notification of Acceptance",
-    date: "Announced Soon",
-    detail: "Formal peer-review evaluation reports and acceptance notices dispatched."
+    title: "Paper Submission Extension",
+    date: "5 March 2027",
+    detail: "Extended final cut-off date for submitting full research manuscripts."
   },
   {
-    title: "Author Registration Deadline",
-    date: "Announced Soon",
-    detail: "Mandatory author registration cut-off to secure publication in proceedings.",
+    title: "Acceptance Notification",
+    date: "15 March 2027",
+    detail: "Formal peer-review evaluation reports and acceptance notices dispatched.",
     highlight: true
   },
   {
-    title: "Camera-Ready Final Submission",
-    date: "Announced Soon",
-    detail: "Final revised manuscripts and copyright transfer submissions due."
+    title: "Registration Starts",
+    date: "20 March 2027",
+    detail: "Author and delegate registration opens upon acceptance notification."
   },
   {
-    title: "CONVERGIA 2027 Conference Dates",
-    date: "Schedule 2027",
-    detail: "Hybrid International Conference (Offline at UEM Jaipur & Online Virtual Sessions).",
+    title: "Registration Ends",
+    date: "31 March 2027",
+    detail: "Mandatory author registration cut-off to confirm inclusion in proceedings.",
+    highlight: true
+  },
+  {
+    title: "Conference Dates",
+    date: "9 & 10 April 2027 (Tentative)",
+    detail: "CONVERGIA 2027 Hybrid International Conference at UEM Jaipur & Online.",
     highlight: true
   }
 ];
@@ -1336,7 +1342,7 @@ export default function App() {
                   <SectionHeading
                     eyebrow="CONFERENCE TIMELINE"
                     title="Important Dates & Milestones"
-                    text="Tentative Schedule: 2027 · Dates to be decided and announced soon."
+                    text="Official submission, registration, and tentative conference schedule for CONVERGIA 2027."
                     align="center"
                   />
 
@@ -1880,7 +1886,7 @@ export default function App() {
               {['dates', 'registration', 'committee', 'venue', 'contact'].map((id) => (
                 <li key={id}>
                   <button type="button" className="footer-link-btn" onClick={() => handleTabChange(id)}>
-                    {id === 'contact' ? 'Contact Us' : id.charAt(0).toUpperCase() + id.slice(1)}
+                    {id === 'dates' ? 'Important Dates' : id === 'contact' ? 'Contact Us' : id.charAt(0).toUpperCase() + id.slice(1)}
                   </button>
                 </li>
               ))}
