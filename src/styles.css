@@ -689,3 +689,28 @@
     content: "Register";
   }
 }
+
+/* Track Topics Bullet List */
+.track-topics {
+  list-style: disc !important;
+  list-style-position: outside !important;
+  padding: 4px 0 0 20px !important;
+  border-top: none !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+.track-topics li {
+  display: list-item !important;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  padding-left: 2px;
+}
+
+.track-topics li::marker {
+  color: #c76d42;
+  font-size: 1.05em;
+}

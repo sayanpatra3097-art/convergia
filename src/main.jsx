@@ -445,7 +445,7 @@ const committeeTiers = [
         designation: "Professor",
         affiliation: "University of Engineering & Management (UEM), Jaipur",
         initials: "DC",
-        photo: "/images/committee/debajyoti-chatterjee.jpeg"
+        photo: "/images/committee/debajyoti-chatterjee.png"
       },
       {
         name: "Prof. Surajit Sur",
