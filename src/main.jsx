@@ -42,7 +42,7 @@ const tickerItems = [
   "CONVERGIA 2027 | International Conference on Next-generation VLSI, Energy, Rehabilitation, Green Computing, Intelligence & Analytics.",
   "Theme: 'Converging Intelligence and Emerging Technologies for a Sustainable Digital Future'.",
   "Mode: Offline & Online (Hybrid) Participation hosted at University of Engineering & Management (UEM), Jaipur.",
-  "Proceedings Plan: Atlantis Press, Springer Nature, Scopus & Clarivate Web of Science indexation.",
+  "Proceedings Plan: Selected papers after peer review will be published by COPAL Publishing and submitted for Scopus indexing.",
   "Students will be encouraged to submit papers in Springer format.",
   "Six Comprehensive Technical Tracks covering AI, VLSI & Antenna, Smart Energy, Business Analytics, Health Informatics & Scientific Computing."
 ];
@@ -82,10 +82,7 @@ const quickFacts = [
 ];
 
 const publicationPartners = [
-  { name: "Springer Nature", role: "Proceedings & Publication Format", img: "/publications/springer-nature.png" },
-  { name: "Atlantis Press", role: "Proceedings Publication", img: "/publications/atlantis-press.jpeg" },
-  { name: "Scopus", role: "Abstracting & Indexing Database", img: "/publications/scopus.png" },
-  { name: "Clarivate Web of Science", role: "Citation Indexing (WoS)", img: "/publications/clarivate-wos.gif" }
+  { name: "COPAL Publishing", role: "Proceedings Publication (Submitted for Scopus Indexing)", img: "/publications/copal-publishing.png" }
 ];
 
 const trackTabs = [
@@ -270,9 +267,10 @@ const importantDates = [
 ];
 
 const indianFees = [
-  { category: "Faculty / Academician / Post Doc / Researcher", amount: "₹13,000", notes: "Includes full paper presentation, publication & conference kit" },
-  { category: "UG / PG Students", amount: "₹12,000", notes: "Student ID verification required; covers presentation & publication" },
-  { category: "Participant (only)", amount: "₹5,000", notes: "Access to all technical sessions, keynote lectures, and attendance certificate" }
+  { category: "Faculty", amount: "₹6,700", notes: "Includes full paper presentation, publication & conference kit" },
+  { category: "PG / Research Scholar", amount: "₹5,900", notes: "Academic/research scholar verification required; covers presentation & publication" },
+  { category: "UG Student", amount: "₹5,400", notes: "Student ID verification required; covers presentation & publication" },
+  { category: "Industry", amount: "₹8,500", notes: "Industry delegate & author registration with presentation & publication" }
 ];
 
 const foreignFees = [
@@ -794,7 +792,12 @@ export default function App() {
             </div>
 
             <div className="header-top-item header-top-brand-col">
-              <a className="brand-mapcon brand-mapcon-center" href="#home" onClick={(e) => { e.preventDefault(); handleTabChange('home'); }}>
+              <a
+                className="brand-mapcon brand-mapcon-center"
+                href="#home"
+                onClick={(e) => { e.preventDefault(); handleTabChange('home'); }}
+                style={{ flexDirection: 'column', gap: '8px', alignItems: 'center', textAlign: 'center' }}
+              >
                 <img
                   src="/images/convergia-logo.png"
                   alt="CONVERGIA 2027"
@@ -802,6 +805,14 @@ export default function App() {
                   onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.03)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
                 />
+                <div className="header-date-masthead" aria-label="Conference dates: 9 and 10 April 2027">
+                  <span className="header-date-rule" aria-hidden="true" />
+                  <div className="header-date-stamp">
+                    <span className="header-date-days">09 – 10</span>
+                    <span className="header-date-month-year">APRIL 2027</span>
+                  </div>
+                  <span className="header-date-rule" aria-hidden="true" />
+                </div>
               </a>
             </div>
 
@@ -1065,7 +1076,7 @@ export default function App() {
                       </h2>
                     </div>
                     <p className="floating-marquee-subtitle">
-                      Proceedings will include Atlantis Press, Springer Nature, Scopus & Clarivate Web of Science.
+                      Selected papers after peer review will be published by COPAL Publishing and submitted for Scopus indexing.
                     </p>
                   </div>
                 </div>
@@ -1085,18 +1096,20 @@ export default function App() {
                   <div className="floating-marquee-fade floating-marquee-fade-left" aria-hidden="true" />
                   <div className="floating-marquee-fade floating-marquee-fade-right" aria-hidden="true" />
                   <div className="floating-marquee-track">
-                    {[...publicationPartners, ...publicationPartners, ...publicationPartners, ...publicationPartners].map((p, idx) => (
+                    {Array.from({ length: 12 }, () => publicationPartners[0]).map((p, idx) => (
                       <div
                         key={idx}
                         className="marquee-logo-card"
                         style={{
                           flexShrink: 0,
-                          width: '190px',
-                          height: '82px',
-                          padding: '12px 22px',
+                          width: '210px',
+                          height: '96px',
+                          padding: '8px 12px',
                           borderRadius: '10px',
-                          display: 'grid',
-                          placeItems: 'center',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          overflow: 'hidden',
                           background: '#ffffff',
                           border: '1px solid #d8d4c9',
                           cursor: 'pointer',
@@ -1107,8 +1120,10 @@ export default function App() {
                           src={p.img}
                           alt={p.name}
                           style={{
-                            maxHeight: '46px',
-                            maxWidth: '142px',
+                            width: '100%',
+                            height: '100%',
+                            maxHeight: '100%',
+                            maxWidth: '100%',
                             objectFit: 'contain',
                             display: 'block',
                             transition: 'transform 0.25s ease'
@@ -1290,13 +1305,32 @@ export default function App() {
                     text="All accepted, registered, and presented manuscripts of CONVERGIA 2027 will be published with premier academic publishing houses."
                   />
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '24px', margin: '36px 0' }}>
+                  {/* Featured Publication Partner Announcement Banner */}
+                  <div style={{
+                    background: '#ffffff',
+                    border: '1px solid #d8d4c9',
+                    borderRadius: '12px',
+                    padding: '20px',
+                    margin: '28px 0 32px',
+                    boxShadow: '0 4px 14px rgba(23, 51, 40, 0.06)',
+                    display: 'flex',
+                    justifyContent: 'center'
+                  }}>
+                    <img
+                      src="/publications/convergia-publishing.jpeg"
+                      alt="Publication Partners - COPAL Publishing and Scopus Indexing"
+                      style={{ maxWidth: '640px', width: '100%', height: 'auto', borderRadius: '8px', display: 'block', objectFit: 'contain' }}
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '24px', margin: '36px 0' }}>
                     {publicationPartners.map((partner, idx) => (
                       <div
                         key={idx}
                         style={{
                           background: '#ffffff', border: '1px solid #d8d4c9', borderRadius: '10px',
-                          padding: '24px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
+                          padding: '24px 32px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.03)',
+                          width: '100%', maxWidth: '380px'
                         }}
                       >
                         <div style={{ height: '70px', display: 'grid', placeItems: 'center', marginBottom: '16px' }}>
